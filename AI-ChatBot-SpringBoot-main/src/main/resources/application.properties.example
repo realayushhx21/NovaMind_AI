@@ -1,0 +1,51 @@
+spring.application.name=chatbot
+
+# Google Gemini — only chat model
+spring.ai.model.chat=google-genai
+spring.ai.google.genai.api-key=${GEMINI_API_KEY}
+spring.ai.google.genai.chat.options.model=${GEMINI_MODEL:gemini-2.0-flash}
+
+# Ollama — embeddings only (for RAG)
+spring.ai.model.embedding=ollama
+spring.ai.ollama.base-url=${OLLAMA_BASE_URL:http://localhost:11434}
+spring.ai.ollama.embedding.model=${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+
+# Chroma vector store
+spring.ai.vectorstore.chroma.client.host=${CHROMA_HOST:http://localhost}
+spring.ai.vectorstore.chroma.client.port=${CHROMA_PORT:8000}
+spring.ai.vectorstore.chroma.collection-name=${CHROMA_COLLECTION:chatbot-docs}
+spring.ai.vectorstore.chroma.initialize-schema=true
+
+# PostgreSQL
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/chatbotdb?TimeZone=UTC}
+spring.datasource.username=${DB_USERNAME:chatbot}
+spring.datasource.password=${DB_PASSWORD:chatbot123}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Spring Data JPA
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.open-in-view=false
+
+# Chatbot settings
+chatbot.memory.max-messages=10
+chatbot.rag.similarity-threshold=0.5
+
+# JWT Authentication (use a strong 32+ char secret in production)
+jwt.secret=${JWT_SECRET:novamind-dev-secret-key-change-this-in-production-32bytes!}
+jwt.expiration-ms=${JWT_EXPIRATION_MS:86400000}
+
+# Multipart limits for PDF uploads
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=25MB
+
+# Disable Spring problem details so GlobalExceptionHandler controls JSON errors
+spring.mvc.problemdetails.enabled=false
+
+# Health endpoint
+management.endpoints.web.exposure.include=health
+management.endpoint.health.show-details=never
+
+server.tomcat.connection-timeout=60s
+spring.mvc.async.request-timeout=60000
